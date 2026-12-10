@@ -1,0 +1,42 @@
+package ru.yandex.praktikum;
+
+import io.qameta.allure.Attachment;
+import org.junit.After;
+import org.junit.Before;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import java.time.Duration;
+
+import static org.junit.Assert.assertTrue;
+
+public class BaseTest {
+
+    protected WebDriver driver;
+
+    @Before
+    public void setUp() {
+        driver = DriverFactory.create(System.getProperty("browser", "chrome"));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
+        driver.manage().window().maximize();
+    }
+
+    protected void check(boolean condition, String message) {
+        assertTrue(message, condition);
+    }
+
+    @Attachment(value = "Скриншот при падении", type = "image/png")
+    private byte[] saveScreenshot() {
+        return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+    }
+
+    @After
+    public void tearDown() {
+        if (driver != null) {
+            saveScreenshot();
+            driver.quit();
+        }
+    }
+}
+
+

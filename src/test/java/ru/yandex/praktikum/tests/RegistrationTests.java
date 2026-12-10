@@ -1,4 +1,55 @@
 package ru.yandex.praktikum.tests;
 
-public class RegistrationTests {
+import io.qameta.allure.junit4.DisplayName;
+import org.junit.Before;
+import org.junit.Test;
+import ru.yandex.praktikum.BaseTest;
+import ru.yandex.praktikum.pages.LoginPage;
+import ru.yandex.praktikum.pages.RegisterPage;
+
+public class RegistrationTests extends BaseTest {
+
+    private LoginPage loginPage;
+    private RegisterPage registerPage;
+
+    private final String name = "Виктор";
+    private final String password = "123456";
+    private String email;
+
+    @Before
+    public void initPages() {
+        loginPage = new LoginPage(driver);
+        registerPage = new RegisterPage(driver);
+        // уникальная почта на каждый прогон, чтобы не упереться в «уже зарегистрирован»
+        email = "test-user-" + System.currentTimeMillis() + "@yandex.ru";
+        driver.get(RegisterPage.URL);
+        registerPage.waitForRegisterForm();
+    }
+
+    @Test
+    @DisplayName("Успешная регистрация открывает страницу входа")
+    public void successfulRegistrationLeadsToLoginPage() {
+        registerPage.setName(name);
+        registerPage.setEmail(email);
+        registerPage.setPassword(password);
+        registerPage.clickRegisterButton();
+
+        loginPage.waitForLoginForm();
+        check(loginPage.isLoginFormDisplayed(),
+                "После успешной регистрации не открылась страница входа");
+    }
+
+    @Test
+    @DisplayName("Ошибка при пароле короче 6 символов")
+    public void shortPasswordShowsError() {
+        registerPage.setName(name);
+        registerPage.setEmail(email);
+        registerPage.setPassword("123");
+        registerPage.clickRegisterButton();
+
+        registerPage.waitForRegisterForm();
+        check(registerPage.isWrongPasswordErrorShown(),
+                "Ошибка «Некорректный пароль» не появилась");
+    }
 }
+
