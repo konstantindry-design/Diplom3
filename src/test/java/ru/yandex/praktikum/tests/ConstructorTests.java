@@ -3,8 +3,9 @@ package ru.yandex.praktikum.tests;
 import io.qameta.allure.junit4.DisplayName;
 import org.junit.Test;
 import ru.yandex.praktikum.BaseTest;
-import ru.yandex.praktikum.locators.Locators;
 import ru.yandex.praktikum.pages.MainPage;
+
+import static org.junit.Assert.assertTrue;
 
 public class ConstructorTests extends BaseTest {
 
@@ -13,8 +14,9 @@ public class ConstructorTests extends BaseTest {
     public void bunsSectionVisible() {
         driver.get(MainPage.URL);
         MainPage mainPage = new MainPage(driver);
-        mainPage.waitForBunsSection();
-        mainPage.waitForVisible(Locators.BUNS_SECTION_TITLE);
+
+        assertTrue("Раздел «Булки» не отображается после открытия главной страницы",
+                mainPage.isBunsSectionDisplayed());
     }
 
     @Test
@@ -22,9 +24,10 @@ public class ConstructorTests extends BaseTest {
     public void saucesSectionVisible() {
         driver.get(MainPage.URL);
         MainPage mainPage = new MainPage(driver);
-        mainPage.waitForBunsSection();
         mainPage.clickSaucesTab();
-        mainPage.waitForVisible(Locators.SAUCES_SECTION_TITLE);
+
+        assertTrue("Раздел «Соусы» не отображается после клика по вкладке",
+                mainPage.isSaucesSectionDisplayed());
     }
 
     @Test
@@ -32,12 +35,9 @@ public class ConstructorTests extends BaseTest {
     public void fillingsSectionVisible() {
         driver.get(MainPage.URL);
         MainPage mainPage = new MainPage(driver);
-        mainPage.waitForBunsSection();
         mainPage.clickFillingsTab();
-        mainPage.waitForVisible(Locators.FILLINGS_SECTION_TITLE);
+
+        assertTrue("Раздел «Начинки» не отображается после клика по вкладке",
+                mainPage.isFillingsSectionDisplayed());
     }
 }
-
-
-
-

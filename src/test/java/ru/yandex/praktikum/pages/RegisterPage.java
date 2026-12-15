@@ -1,51 +1,50 @@
 package ru.yandex.praktikum.pages;
 
-import io.qameta.allure.Step;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import ru.yandex.praktikum.locators.Locators;
 
 public class RegisterPage extends BasePage {
 
     public static final String URL = "https://qa-stellarburgers.education-services.ru/register";
 
+    private final By registerTitle = By.xpath("//h2[text()='Регистрация']");
+    private final By nameInput = By.xpath("//label[text()='Имя']/following-sibling::input");
+    private final By registerEmailInput = By.xpath("//label[text()='Email']/following-sibling::input");
+    private final By registerPasswordInput = By.xpath("//label[text()='Пароль']/following-sibling::input");
+    private final By registerButton = By.xpath("//button[text()='Зарегистрироваться']");
+    private final By wrongPasswordError =
+            By.xpath("//p[contains(@class, 'input__error') and text()='Некорректный пароль']");
+    private final By loginLinkOnRegisterPage = By.xpath("//a[text()='Войти']");
+
     public RegisterPage(WebDriver driver) {
         super(driver);
     }
 
-    @Step("Ожидание формы регистрации")
     public void waitForRegisterForm() {
-        waitForVisible(Locators.REGISTER_TITLE);
+        waitForVisibility(registerTitle);
     }
 
-    @Step("Ввод имени: {name}")
     public void setName(String name) {
-        setText(Locators.NAME_INPUT, name);
+        inputText(nameInput, name);
     }
 
-    @Step("Ввод email: {email}")
     public void setEmail(String email) {
-        setText(Locators.REGISTER_EMAIL_INPUT, email);
+        inputText(registerEmailInput, email);
     }
 
-    @Step("Ввод пароля")
     public void setPassword(String password) {
-        setText(Locators.REGISTER_PASSWORD_INPUT, password);
+        inputText(registerPasswordInput, password);
     }
 
-    @Step("Клик по кнопке «Зарегистрироваться»")
     public void clickRegisterButton() {
-        click(Locators.REGISTER_BUTTON);
+        click(registerButton);
     }
 
-    @Step("Проверка ошибки «Некорректный пароль»")
     public boolean isWrongPasswordErrorShown() {
-        return isVisible(Locators.WRONG_PASSWORD_ERROR);
+        return isDisplayed(wrongPasswordError);
     }
 
-    @Step("Клик по ссылке «Войти»")
     public void clickLoginLink() {
-        click(Locators.LOGIN_LINK_ON_REGISTER_PAGE);
+        click(loginLinkOnRegisterPage);
     }
 }
-
-

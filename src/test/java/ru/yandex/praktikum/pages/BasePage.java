@@ -1,48 +1,62 @@
 package ru.yandex.praktikum.pages;
 
-import io.qameta.allure.Step;
 import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 
 public class BasePage {
 
     protected final WebDriver driver;
+    protected final WebDriverWait wait;
 
     public BasePage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
-    @Step("Клик по элементу {locator}")
-    public void click(By locator) {
-        driver.findElement(locator).click();
+    // Ожидание видимости элемента
+    protected WebElement waitForVisibility(By locator) {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
-    @Step("Ввод текста в поле {locator}: {value}")
-    public void setText(By locator, String value) {
-        WebElement field = driver.findElement(locator);
+    // Ожидание кликабельности элемента
+    protected WebElement waitForClickable(By locator) {
+        return wait.until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
+    // Клик по элементу после ожидания
+    protected void click(By locator) {
+        waitForClickable(locator).click();
+    }
+
+    // Ввод текста в поле
+    protected void inputText(By locator, String text) {
+        WebElement field = waitForVisibility(locator);
         field.clear();
-        field.sendKeys(value);
+        field.sendKeys(text);
     }
 
-    @Step("Ожидание видимости элемента {locator}")
-    public void waitForVisible(By locator) {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(locator));
-    }
-
-    public boolean isVisible(By locator) {
+    // Проверка, что элемент отображается
+    public boolean isDisplayed(By locator) {
         try {
-            return driver.findElement(locator).isDisplayed();
-        } catch (NoSuchElementException e) {
+            return waitForVisibility(locator).isDisplayed();
+        } catch (Exception e) {
             return false;
         }
     }
+
+    // Скролл к элементу (если он за пределами экрана)
+    protected void scrollTo(By locator) {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView();", driver.findElement(locator));
+    }
 }
+
 
 
 
