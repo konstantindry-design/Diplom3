@@ -41,11 +41,11 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- RestAssured: тестирование REST API -->
+        <!-- Gson: сериализация и парсинг JSON в API-клиенте -->
         <dependency>
-            <groupId>io.rest-assured</groupId>
-            <artifactId>rest-assured</artifactId>
-            <version>4.4.0</version>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
             <scope>test</scope>
         </dependency>
 

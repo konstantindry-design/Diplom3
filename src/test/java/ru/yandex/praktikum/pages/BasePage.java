@@ -1,5 +1,6 @@
 package ru.yandex.praktikum.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -19,29 +20,29 @@ public class BasePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
-    // Ожидание видимости элемента
+    @Step("Ожидание видимости элемента")
     protected WebElement waitForVisibility(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
-    // Ожидание кликабельности элемента
+    @Step("Ожидание кликабельности элемента")
     protected WebElement waitForClickable(By locator) {
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
-    // Клик по элементу после ожидания
+    @Step("Клик по элементу")
     protected void click(By locator) {
         waitForClickable(locator).click();
     }
 
-    // Ввод текста в поле
+    @Step("Ввод текста в поле")
     protected void inputText(By locator, String text) {
         WebElement field = waitForVisibility(locator);
         field.clear();
         field.sendKeys(text);
     }
 
-    // Проверка, что элемент отображается
+    @Step("Проверка, что элемент отображается")
     public boolean isDisplayed(By locator) {
         try {
             return waitForVisibility(locator).isDisplayed();
@@ -50,13 +51,9 @@ public class BasePage {
         }
     }
 
-    // Скролл к элементу (если он за пределами экрана)
+    @Step("Скролл к элементу")
     protected void scrollTo(By locator) {
         ((JavascriptExecutor) driver).executeScript(
                 "arguments[0].scrollIntoView();", driver.findElement(locator));
     }
 }
-
-
-
-

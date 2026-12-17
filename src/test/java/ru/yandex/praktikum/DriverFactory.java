@@ -23,4 +23,3 @@ public class DriverFactory {
         throw new IllegalArgumentException("Браузер не поддерживается: " + browser);
     }
 }
-//

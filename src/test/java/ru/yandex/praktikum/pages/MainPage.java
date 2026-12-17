@@ -1,5 +1,6 @@
 package ru.yandex.praktikum.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -13,50 +14,68 @@ public class MainPage extends BasePage {
     private final By makeOrderButton = By.xpath("//button[text()='Оформить заказ']");
 
     // Вкладки конструктора
-    private final By bunsTab = By.xpath("//span[text()='Булки']");
-    private final By saucesTab = By.xpath("//span[text()='Соусы']");
-    private final By fillingsTab = By.xpath("//span[text()='Начинки']");
-    private final By bunsSectionTitle = By.xpath("//h2[text()='Булки']");
-    private final By saucesSectionTitle = By.xpath("//h2[text()='Соусы']");
-    private final By fillingsSectionTitle = By.xpath("//h2[text()='Начинки']");
+    private final By bunsTab = By.xpath("//div[contains(@class,'tab_tab__')][span[text()='Булки']]");
+    private final By saucesTab = By.xpath("//div[contains(@class,'tab_tab__')][span[text()='Соусы']]");
+    private final By fillingsTab = By.xpath("//div[contains(@class,'tab_tab__')][span[text()='Начинки']]");
 
     public MainPage(WebDriver driver) {
         super(driver);
     }
 
-    public void clickLoginButtonOnMain() {
-        click(loginButtonOnMain);
-    }
-
+    @Step("Нажать кнопку «Войти в аккаунт»")
     public void clickLoginButton() {
         click(loginButtonOnMain);
     }
 
+    @Step("Нажать кнопку «Личный Кабинет»")
     public void clickPersonalCabinetButton() {
         click(personalCabinetButton);
     }
 
+    @Step("Проверить, что отображается кнопка «Оформить заказ»")
     public boolean isOrderButtonDisplayed() {
         return isDisplayed(makeOrderButton);
     }
 
+    @Step("Кликнуть по вкладке «Булки»")
+    public void clickBunsTab() {
+        click(bunsTab);
+    }
+
+    @Step("Кликнуть по вкладке «Соусы»")
     public void clickSaucesTab() {
         click(saucesTab);
     }
 
+    @Step("Кликнуть по вкладке «Начинки»")
     public void clickFillingsTab() {
         click(fillingsTab);
     }
 
-    public boolean isBunsSectionDisplayed() {
-        return isDisplayed(bunsSectionTitle);
+    // Проверка активной вкладки по атрибуту class:
+    // у текущего раздела в className есть tab_tab_type_current__2BEPc
+    @Step("Проверить, что вкладка «Булки» активна")
+    public boolean isBunsSectionSelected() {
+        return isTabSelected(bunsTab);
     }
 
-    public boolean isSaucesSectionDisplayed() {
-        return isDisplayed(saucesSectionTitle);
+    @Step("Проверить, что вкладка «Соусы» активна")
+    public boolean isSaucesSectionSelected() {
+        return isTabSelected(saucesTab);
     }
 
-    public boolean isFillingsSectionDisplayed() {
-        return isDisplayed(fillingsSectionTitle);
+    @Step("Проверить, что вкладка «Начинки» активна")
+    public boolean isFillingsSectionSelected() {
+        return isTabSelected(fillingsTab);
+    }
+
+    private boolean isTabSelected(By tab) {
+        try {
+            waitForVisibility(tab);
+            return driver.findElement(tab).getAttribute("class")
+                    .contains("tab_tab_type_current__2BEPc");
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

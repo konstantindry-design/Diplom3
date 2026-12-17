@@ -15,8 +15,8 @@ public class ConstructorTests extends BaseTest {
         driver.get(MainPage.URL);
         MainPage mainPage = new MainPage(driver);
 
-        assertTrue("Раздел «Булки» не отображается после открытия главной страницы",
-                mainPage.isBunsSectionDisplayed());
+        assertTrue("Раздел «Булки» не активен после открытия главной страницы",
+                mainPage.isBunsSectionSelected());
     }
 
     @Test
@@ -26,8 +26,8 @@ public class ConstructorTests extends BaseTest {
         MainPage mainPage = new MainPage(driver);
         mainPage.clickSaucesTab();
 
-        assertTrue("Раздел «Соусы» не отображается после клика по вкладке",
-                mainPage.isSaucesSectionDisplayed());
+        assertTrue("Раздел «Соусы» не активен после клика по вкладке",
+                mainPage.isSaucesSectionSelected());
     }
 
     @Test
@@ -37,7 +37,7 @@ public class ConstructorTests extends BaseTest {
         MainPage mainPage = new MainPage(driver);
         mainPage.clickFillingsTab();
 
-        assertTrue("Раздел «Начинки» не отображается после клика по вкладке",
-                mainPage.isFillingsSectionDisplayed());
+        assertTrue("Раздел «Начинки» не активен после клика по вкладке",
+                mainPage.isFillingsSectionSelected());
     }
 }
