@@ -1,4 +1,10 @@
-target/
+# Сборка Maven: игнорируем всё содержимое target,
+# кроме результатов Allure и готового отчёта
+target/*
+!target/allure-results/
+!target/site/
+target/site/*
+!target/site/allure-maven/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
@@ -37,3 +43,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### IntelliJ IDEA (полное игнорирование) ###
+.idea/
+
+### Локальный Allure-инструмент ###
+.allure/
